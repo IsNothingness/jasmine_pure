@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../basic/commons.dart';
 import '../basic/methods.dart';
-import 'is_pro.dart';
 
 const _propertyName = "webDavSyncSwitch";
 late bool _webDavSyncSwitch;
@@ -31,20 +30,11 @@ Widget webDavSyncSwitchSetting() {
       return ListTile(
         title: Text(
           "开启时自动同步历史记录到WebDAV",
-          style: TextStyle(
-            color: !isPro ? Colors.grey : null,
-          ),
         ),
         subtitle: Text(
           _webDavSyncSwitch ? "是" : "否",
-          style: TextStyle(
-            color: !isPro ? Colors.grey : null,
-          ),
         ),
         onTap: () async {
-          if (!isPro) {
-            return;
-          }
           await _chooseWebDavSyncSwitch(context);
           setState(() {});
         },

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:jasmine/configs/versions.dart';
 
-// 提示信息, 组件右上角的小红点
 class Badged extends StatelessWidget {
   final String? badge;
   final Widget child;
@@ -43,37 +41,13 @@ class Badged extends StatelessWidget {
   }
 }
 
-class VersionBadged extends StatefulWidget {
+class VersionBadged extends StatelessWidget {
   final Widget child;
 
   const VersionBadged({required this.child, Key? key}) : super(key: key);
 
   @override
-  State<StatefulWidget> createState() => _VersionBadgedState();
-}
-
-class _VersionBadgedState extends State<VersionBadged> {
-  @override
-  void initState() {
-    versionEvent.subscribe(_onVersion);
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    versionEvent.unsubscribe(_onVersion);
-    super.dispose();
-  }
-
-  void _onVersion(dynamic a) {
-    setState(() {});
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Badged(
-      child: widget.child,
-      badge: latestVersion == null ? null : "1",
-    );
+    return child;
   }
 }

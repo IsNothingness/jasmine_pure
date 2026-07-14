@@ -44,6 +44,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/key.properties
+/android/app/*.jks
+/android/app/*.keystore
 
 *.iml
 .idea/
@@ -76,6 +79,11 @@ tests_data/
 *.tgz
 *.so
 *.dylib
+
+!/android/app/src/main/jniLibs/
+!/android/app/src/main/jniLibs/**/
+!/android/app/src/main/jniLibs/**/*.so
+
 .build/
 .vscode/
 

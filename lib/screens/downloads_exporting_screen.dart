@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:jasmine/basic/methods.dart';
@@ -7,7 +6,6 @@ import 'package:jasmine/basic/methods.dart';
 import '../basic/commons.dart';
 import '../configs/export_path.dart';
 import '../configs/export_rename.dart';
-import '../configs/is_pro.dart';
 import 'components/content_loading.dart';
 import 'components/right_click_pop.dart';
 
@@ -48,12 +46,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
     super.dispose();
   }
 
-  void _onMessageChange(event) {
-    setState(() {
-      exportMessage = event;
-    });
-  }
-
   Widget _body() {
     if (exporting) {
       return ContentLoading(label: exportMessage);
@@ -86,35 +78,35 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
         Container(height: 20),
         _buildButtonInner(
           _exportJmis,
-          "分别导出JMI" + (!isPro ? "\n(发电后使用)" : ""),
+          "分别导出JMI",
         ),
         Container(height: 20),
         _buildButtonInner(
           _exportZips,
-          "分别导出JM.ZIP" + (!isPro ? "\n(发电后使用)" : ""),
+          "分别导出JM.ZIP",
         ),
         Container(height: 20),
         _buildButtonInner(
           _exportJpegZips,
-          "分别导出JPEGS.ZIP" + (!isPro ? "\n(发电后使用)" : ""),
+          "分别导出JPEGS.ZIP",
         ),
         Container(height: 20),
         _buildButtonInner(
           _exportCbzsZips,
-          "分别导出CBZ" + (!isPro ? "\n(发电后使用)" : ""),
+          "分别导出CBZ",
         ),
         Container(height: 20),
         if (true) ...[
           _buildButtonInner(
             _exportPdf,
-            "分别导Pdf" + (!isPro ? "\n(发电后使用)" : ""),
+            "分别导Pdf",
           ),
           Container(height: 20),
         ],
         Container(height: 20),
         _buildButtonInner(
           _exportEpubs,
-          "分别导出EPUB" + (!isPro ? "\n(发电后使用)" : ""),
+          "分别导出EPUB",
         ),
         Container(height: 20),
       ],
@@ -143,10 +135,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
   }
 
   _exportJmis() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     if (Platform.isMacOS) {
       await chooseEx(context);
     }
@@ -162,12 +150,12 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
       for (var value in widget.idList) {
         var ab = await methods.downloadById(value);
         setState(() {
-          exportMessage = "正在导出 : " + (ab?.album?.name ?? "");
+          exportMessage = "正在导出 : " + (ab?.album.name ?? "");
         });
         String? rename;
         if (currentExportRename()) {
           rename = await displayTextInputDialog(context,
-              title: "导出重命名", src: ab?.album?.name ?? "");
+              title: "导出重命名", src: ab?.album.name ?? "");
         }
         await methods.export_jm_jmi_single(
           value,
@@ -188,10 +176,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
   }
 
   _exportPdf() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     if (Platform.isMacOS) {
       await chooseEx(context);
     }
@@ -207,7 +191,7 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
       for (var value in widget.idList) {
         var ab = await methods.downloadById(value);
         setState(() {
-          exportMessage = "正在导出 : " + (ab?.album?.name ?? "");
+          exportMessage = "正在导出 : " + (ab?.album.name ?? "");
         });
         await methods.export_jm_pdf(
           value,
@@ -227,10 +211,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
   }
 
   _exportCbzsZips() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     if (Platform.isMacOS) {
       await chooseEx(context);
     }
@@ -246,12 +226,12 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
       for (var value in widget.idList) {
         var ab = await methods.downloadById(value);
         setState(() {
-          exportMessage = "正在导出 : " + (ab?.album?.name ?? "");
+          exportMessage = "正在导出 : " + (ab?.album.name ?? "");
         });
         String? rename;
         if (currentExportRename()) {
           rename = await displayTextInputDialog(context,
-              title: "导出重命名", src: ab?.album?.name ?? "");
+              title: "导出重命名", src: ab?.album.name ?? "");
         }
         await methods.export_cbzs_zip_single(
           value,
@@ -272,10 +252,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
   }
 
   _exportZips() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     if (Platform.isMacOS) {
       await chooseEx(context);
     }
@@ -291,12 +267,12 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
       for (var value in widget.idList) {
         var ab = await methods.downloadById(value);
         setState(() {
-          exportMessage = "正在导出 : " + (ab?.album?.name ?? "");
+          exportMessage = "正在导出 : " + (ab?.album.name ?? "");
         });
         String? rename;
         if (currentExportRename()) {
           rename = await displayTextInputDialog(context,
-              title: "导出重命名", src: ab?.album?.name ?? "");
+              title: "导出重命名", src: ab?.album.name ?? "");
         }
         await methods.export_jm_zip_single(
           value,
@@ -317,10 +293,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
   }
 
   _exportJpegZips() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     if (Platform.isMacOS) {
       await chooseEx(context);
     }
@@ -336,12 +308,12 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
       for (var value in widget.idList) {
         var ab = await methods.downloadById(value);
         setState(() {
-          exportMessage = "正在导出 : " + (ab?.album?.name ?? "");
+          exportMessage = "正在导出 : " + (ab?.album.name ?? "");
         });
         String? rename;
         if (currentExportRename()) {
           rename = await displayTextInputDialog(context,
-              title: "导出重命名", src: ab?.album?.name ?? "");
+              title: "导出重命名", src: ab?.album.name ?? "");
         }
         await methods.export_jm_jpegs_zip_single(
           value,
@@ -362,10 +334,6 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
   }
 
   _exportEpubs() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     if (Platform.isMacOS) {
       await chooseEx(context);
     }
@@ -381,12 +349,12 @@ class _DownloadsExportingScreenState extends State<DownloadsExportingScreen> {
       for (var value in widget.idList) {
         var ab = await methods.downloadById(value);
         setState(() {
-          exportMessage = "正在导出 : " + (ab?.album?.name ?? "");
+          exportMessage = "正在导出 : " + (ab?.album.name ?? "");
         });
         String? rename;
         if (currentExportRename()) {
           rename = await displayTextInputDialog(context,
-              title: "导出重命名", src: ab?.album?.name ?? "");
+              title: "导出重命名", src: ab?.album.name ?? "");
         }
         await methods.export_jm_epub_single(
           value,

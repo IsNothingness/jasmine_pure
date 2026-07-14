@@ -52,24 +52,6 @@ class Methods {
     return _invoke("init_dart2", "");
   }
 
-  Future<Map<String, String>> configLinks() async {
-    final rsp = await _invoke("config_links", "");
-    final decoded = jsonDecode(rsp);
-    if (decoded is! Map) {
-      return {};
-    }
-    return decoded.map((key, value) => MapEntry("$key", "$value"));
-  }
-
-  Future<Map<String, dynamic>> appConfig() async {
-    final rsp = await _invoke("app_config", "");
-    final decoded = jsonDecode(rsp);
-    if (decoded is! Map) {
-      return {};
-    }
-    return Map<String, dynamic>.from(decoded);
-  }
-
   Future<String> loadProperty(String propertyKey) {
     return _invoke("load_property", propertyKey);
   }
@@ -252,10 +234,6 @@ class Methods {
 
   Future<ImageSize> imageSize(String path) async {
     return ImageSize.fromJson(jsonDecode(await _invoke("image_size", path)));
-  }
-
-  Future httpGet(String versionUrl) {
-    return _invoke("http_get", versionUrl);
   }
 
   Future<String> loadApiHost() {
@@ -514,43 +492,6 @@ class Methods {
     return _invoke("import_jm_dir", path);
   }
 
-  Future<IsPro> isPro() async {
-    return IsPro.fromJson(jsonDecode(await _invoke("is_pro", "")));
-  }
-
-  Future<ProInfoAll> proInfoAll() async {
-    return ProInfoAll.fromJson(jsonDecode(await _invoke("pro_info_all", "")));
-  }
-
-  Future reloadPro() {
-    return _invoke("reload_pro", "");
-  }
-
-  Future inputCdKey(String cdKey) {
-    return _invoke("input_cd_key", cdKey);
-  }
-
-  Future checkPat(String accessKey) {
-    return _invoke("check_pat", accessKey);
-  }
-
-  Future bindPatAccount(String accessKey, String username) {
-    return _invoke(
-        "bind_pat",
-        jsonEncode({
-          "access_key": accessKey,
-          "username": username,
-        }));
-  }
-
-  Future reloadPatAccount() {
-    return _invoke("reload_pat_account", "");
-  }
-
-  Future clearPat() {
-    return _invoke("clear_pat", "");
-  }
-
   Future<int> load_download_thread() async {
     return int.parse(await _invoke("load_download_thread", ""));
   }
@@ -629,14 +570,6 @@ class Methods {
         "path": path,
       },
     );
-  }
-
-  Future<String> getProServerName() async {
-    return await _invoke("get_pro_server_name", "");
-  }
-
-  Future setProServerName(String serverName) async {
-    return await _invoke("set_pro_server_name", serverName);
   }
 
   Future<bool> verifyAuthentication() async {

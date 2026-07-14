@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:event/event.dart';
 import 'package:flutter/material.dart';
 import 'package:jasmine/configs/daily_sign.dart';
@@ -7,7 +5,6 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:jasmine/basic/commons.dart';
 import 'package:jasmine/basic/log.dart';
 import 'package:jasmine/basic/methods.dart';
-import 'package:jasmine/configs/is_pro.dart';
 
 enum LoginStatus {
   notSet,
@@ -52,8 +49,6 @@ Future initLogin(BuildContext context) async {
   } catch (e, st) {
     debugPrient("$e\n$st");
     _loginState = LoginStatus.loginField;
-  } finally {
-    reloadIsPro();
   }
 }
 
@@ -230,7 +225,6 @@ class _LoginAgreementSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final bodyStyle = textTheme.bodyMedium;
-    final captionStyle = textTheme.bodySmall?.copyWith(color: Colors.grey);
     return Material(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: SafeArea(
@@ -286,7 +280,6 @@ class _LoginAgreementSheet extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     "* 若您不同意上述条款，请停止登录并退出使用。",
-                    // style: captionStyle,
                   ),
                 ],
               ),
@@ -407,7 +400,6 @@ class _LoginDialogState extends State<_LoginDialog> {
                     onPressed: () async {
                       Navigator.of(context).pop();
                       await login(_username, _password, context);
-                      await reloadIsPro();
                     },
                     child: Container(
                       padding: const EdgeInsets.all(10),

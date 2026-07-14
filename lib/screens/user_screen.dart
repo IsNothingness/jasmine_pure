@@ -4,15 +4,11 @@ import 'package:jasmine/configs/login.dart';
 import 'package:jasmine/screens/about_screen.dart';
 import 'package:jasmine/screens/comments_screen.dart';
 import 'package:jasmine/screens/components/avatar.dart';
-import 'package:jasmine/screens/pro_oh_screen.dart';
-import 'package:jasmine/screens/pro_screen.dart';
-import 'package:jasmine/screens/components/recommend_links_panel.dart';
 import 'package:jasmine/screens/settings_screen.dart';
 import 'package:jasmine/screens/view_log_screen.dart';
 
 import '../basic/platform.dart';
 import '../configs/daily_sign.dart';
-import '../configs/is_pro.dart';
 import 'components/badge.dart';
 import 'downloads_screen.dart';
 import 'favorites_screen.dart';
@@ -32,7 +28,6 @@ class _UserScreenState extends State<UserScreen>
   @override
   void initState() {
     loginEvent.subscribe(_setState);
-    proEvent.subscribe(_setState);
     dailySignEvent.subscribe(_setState);
     super.initState();
   }
@@ -40,7 +35,6 @@ class _UserScreenState extends State<UserScreen>
   @override
   void dispose() {
     loginEvent.unsubscribe(_setState);
-    proEvent.unsubscribe(_setState);
     dailySignEvent.unsubscribe(_setState);
     super.dispose();
   }
@@ -54,30 +48,6 @@ class _UserScreenState extends State<UserScreen>
     super.build(context);
     return Scaffold(
       appBar: AppBar(title: const Text("个人中心"), actions: [
-        if (!normalPlatform)
-          IconButton(
-            onPressed: () {
-              Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (BuildContext context) {
-                return const ProOhScreen();
-              }));
-            },
-            icon: Icon(
-              isPro ? Icons.offline_bolt : Icons.offline_bolt_outlined,
-            ),
-          ),
-        if (normalPlatform)
-          IconButton(
-            onPressed: () {
-              Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (BuildContext context) {
-                return const ProScreen();
-              }));
-            },
-            icon: Icon(
-              isPro ? Icons.offline_bolt : Icons.offline_bolt_outlined,
-            ),
-          ),
         _buildSettingsIcon(),
         if (normalPlatform) _buildAboutIcon(),
       ]),
@@ -94,15 +64,6 @@ class _UserScreenState extends State<UserScreen>
             const Divider(),
             _buildComments(),
             const Divider(),
-            const RecommendLinksPanel(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
-            ),
-            // _buildFdT(),
-            // const Divider(),
-            // _buildSettingsT(),
-            // const Divider(),
-            // _buildAboutT(),
-            // const Divider(),
             Container(height: 30),
           ],
         ),
@@ -363,47 +324,6 @@ class _UserScreenState extends State<UserScreen>
           child: Icon(Icons.info_outlined),
         ),
       ),
-    );
-  }
-
-  Widget _buildFdT() {
-    return ListTile(
-      title: const Text("发电"),
-      onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: (BuildContext context) {
-            return const ProScreen();
-          },
-        ));
-      },
-    );
-  }
-
-  Widget _buildSettingsT() {
-    return ListTile(
-      title: const Text("设置"),
-      onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: (BuildContext context) {
-            return const SettingsScreen();
-          },
-        ));
-      },
-    );
-  }
-
-  Widget _buildAboutT() {
-    return ListTile(
-      title: const VersionBadged(
-        child: Text("关于"),
-      ),
-      onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: (BuildContext context) {
-            return const AboutScreen();
-          },
-        ));
-      },
     );
   }
 }

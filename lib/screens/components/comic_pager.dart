@@ -1,8 +1,6 @@
-import 'package:event/event.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:jasmine/basic/commons.dart';
 import 'package:jasmine/basic/log.dart';
 import 'package:jasmine/basic/methods.dart';
 import 'package:jasmine/configs/pager_controller_mode.dart';
@@ -10,10 +8,7 @@ import 'package:jasmine/screens/comic_info_screen.dart';
 import 'package:jasmine/screens/components/content_builder.dart';
 import 'package:jasmine/screens/components/types.dart';
 
-import '../../configs/is_pro.dart';
 import 'comic_list.dart';
-
-const _noProMax = 10;
 
 class ComicPager extends StatefulWidget {
   final Future<InnerComicPage> Function(int page) onPage;
@@ -85,9 +80,6 @@ class _StreamPagerState extends State<_StreamPager> {
   int _maxPage = 1;
   int _nextPage = 1;
   int _total = 0;
-
-  bool get _noPro => !isPro && _nextPage > _noProMax;
-
   var _joining = false;
   var _joinSuccess = true;
 
@@ -129,10 +121,6 @@ class _StreamPagerState extends State<_StreamPager> {
 
   _jumpPage() {
     if (_total == 0) {
-      return;
-    }
-    if (!isPro) {
-      defaultToast(context, "发电才能跳页哦~");
       return;
     }
     _textEditController.clear();
@@ -184,7 +172,6 @@ class _StreamPagerState extends State<_StreamPager> {
 
   @override
   void initState() {
-    proEvent.subscribe(_setState);
     _controller = ScrollController();
     _join();
     super.initState();
@@ -192,14 +179,13 @@ class _StreamPagerState extends State<_StreamPager> {
 
   @override
   void dispose() {
-    proEvent.unsubscribe(_setState);
     _textEditController.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   void _onScroll() {
-    if (_joining || _nextPage > _maxPage || _noPro) {
+    if (_joining || _nextPage > _maxPage) {
       return;
     }
     if (_controller.position.pixels + 100 >
@@ -209,22 +195,6 @@ class _StreamPagerState extends State<_StreamPager> {
   }
 
   Widget? _buildLoadingCard() {
-    if (_noPro) {
-      return Card(
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.only(top: 10, bottom: 10),
-              child: const Icon(Icons.power_off_outlined),
-            ),
-            const Text(
-              '$_noProMax页以上需要发电鸭',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      );
-    }
     if (_joining) {
       return Card(
         child: Column(
@@ -315,10 +285,6 @@ class _StreamPagerState extends State<_StreamPager> {
         ),
       ),
     );
-  }
-
-  void _setState(EventArgs? args) {
-    setState(() {});
   }
 }
 
@@ -421,10 +387,6 @@ class _PagerPagerState extends State<_PagerPager> {
             children: [
               InkWell(
                 onTap: () {
-                  if (!isPro) {
-                    defaultToast(context, "发电才能跳页哦~");
-                    return;
-                  }
                   _textEditController.clear();
                   showDialog(
                     context: context,
@@ -498,10 +460,6 @@ class _PagerPagerState extends State<_PagerPager> {
                     minWidth: 0,
                     onPressed: () {
                       if (_currentPage < _maxPage) {
-                        if (!isPro && _currentPage + 1 > _noProMax) {
-                          defaultToast(context, "$_noProMax页以上需要发电鸭");
-                          return;
-                        }
                         setState(() {
                           _currentPage = _currentPage + 1;
                           _pageFuture = _load();

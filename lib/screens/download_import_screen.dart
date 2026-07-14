@@ -3,13 +3,10 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:filesystem_picker/filesystem_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../basic/commons.dart';
 import '../basic/methods.dart';
 import '../configs/import_notice.dart';
-import '../configs/is_pro.dart';
-import '../configs/android_version.dart';
 import 'components/content_loading.dart';
 import 'components/right_click_pop.dart';
 
@@ -35,14 +32,6 @@ class _DownloadImportScreenState extends State<DownloadImportScreen> {
   void dispose() {
     // unregisterEvent(_onMessageChange);
     super.dispose();
-  }
-
-  void _onMessageChange(event) {
-    if (event is String) {
-      setState(() {
-        _importMessage = event;
-      });
-    }
   }
 
   @override
@@ -88,7 +77,7 @@ class _DownloadImportScreenState extends State<DownloadImportScreen> {
     return MaterialButton(
       height: 80,
       onPressed: () async {
-        if(!await androidMangeStorageRequest()) {
+        if (!await androidMangeStorageRequest()) {
           defaultToast(context, "申请权限被拒绝");
         }
         String? path;
@@ -141,10 +130,7 @@ class _DownloadImportScreenState extends State<DownloadImportScreen> {
         }
       },
       child: Text(
-        '选择.jm.zip文件进行导入\n选择jmi文件进行导入' + (!isPro ? "\n(发电后使用)" : ""),
-        style: TextStyle(
-          color: !isPro ? Colors.grey : null,
-        ),
+        '选择.jm.zip文件进行导入\n选择jmi文件进行导入',
         textAlign: TextAlign.center,
       ),
     );
@@ -154,7 +140,7 @@ class _DownloadImportScreenState extends State<DownloadImportScreen> {
     return MaterialButton(
       height: 80,
       onPressed: () async {
-        if(!await androidMangeStorageRequest()) {
+        if (!await androidMangeStorageRequest()) {
           throw Exception("申请权限被拒绝");
         }
         late String? path;
@@ -185,10 +171,7 @@ class _DownloadImportScreenState extends State<DownloadImportScreen> {
         }
       },
       child: Text(
-        '选择文件夹\n(导入里面所有的zip/jmi)' + (!isPro ? "\n(发电后使用)" : ""),
-        style: TextStyle(
-          color: !isPro ? Colors.grey : null,
-        ),
+        '选择文件夹\n(导入里面所有的zip/jmi)',
         textAlign: TextAlign.center,
       ),
     );

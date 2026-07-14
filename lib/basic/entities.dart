@@ -793,7 +793,7 @@ class Favorite extends CountPage<ComicSimple> {
     return _data;
   }
 
-  Favorite(): super() {
+  Favorite() : super() {
     list = [];
     folderList = [];
   }
@@ -839,9 +839,9 @@ class FavoritesResponse extends CountPage<ComicSimple> {
 }
 
 class WeekFilterResponse extends Page<ComicSimple> {
-    WeekFilterResponse.fromJson(Map<String, dynamic> json) {
-      list = List.from(json['list']).map((e) => ComicSimple.fromJson(e)).toList();
-      total = json['total'];
+  WeekFilterResponse.fromJson(Map<String, dynamic> json) {
+    list = List.from(json['list']).map((e) => ComicSimple.fromJson(e)).toList();
+    total = json['total'];
   }
 }
 
@@ -1300,66 +1300,13 @@ class DlImage {
 
 ComicBasic albumToSimple(AlbumResponse album, ComicBasic? bk) {
   return ComicBasic(
-    id: album.id,
-    description: album.description,
-    name: album.name,
-    author: album.author.join(" / "),
-    image: album.images.isEmpty ? '' : album.images[0] ?? '',
-    addtime: album.addtime,
-    updateAt: bk?.updateAt
-  );
-}
-
-class IsPro {
-  late bool isPro;
-  late int expire;
-
-  IsPro.fromJson(Map<String, dynamic> json) {
-    isPro = json["is_pro"];
-    this.expire = json["expire"];
-  }
-}
-
-class ProInfoAll {
-  late ProInfoAf proInfoAf;
-  late ProInfoPat proInfoPat;
-
-  ProInfoAll.fromJson(Map<String, dynamic> json) {
-    proInfoAf = ProInfoAf.fromJson(json["pro_info_af"]);
-    proInfoPat = ProInfoPat.fromJson(json["pro_info_pat"]);
-  }
-}
-
-class ProInfoAf {
-  late bool isPro;
-  late int expire;
-
-  ProInfoAf.fromJson(Map<String, dynamic> json) {
-    isPro = json["is_pro"];
-    expire = json["expire"];
-  }
-}
-
-class ProInfoPat {
-  late bool isPro;
-  late String patId;
-  late String bindUid;
-  late int requestDelete;
-  late int reBind;
-  late int errorType;
-  late String errorMsg;
-  late String accessKey;
-
-  ProInfoPat.fromJson(Map<String, dynamic> json) {
-    isPro = json["is_pro"];
-    patId = json["pat_id"] ?? "";
-    bindUid = json["bind_uid"] ?? "";
-    requestDelete = json["request_delete"] ?? 0;
-    reBind = json["re_bind"] ?? 0;
-    errorType = json["error_type"] ?? 0;
-    errorMsg = json["error_msg"] ?? "";
-    accessKey = json["access_key"] ?? "";
-  }
+      id: album.id,
+      description: album.description,
+      name: album.name,
+      author: album.author.join(" / "),
+      image: album.images.isEmpty ? '' : album.images[0],
+      addtime: album.addtime,
+      updateAt: bk?.updateAt);
 }
 
 class WeekData {
@@ -1367,7 +1314,9 @@ class WeekData {
   late List<WeekType> types;
 
   WeekData.fromJson(Map<String, dynamic> json) {
-    categories = List.from(json['categories']).map((e) => WeekCategory.fromJson(e)).toList();
+    categories = List.from(json['categories'])
+        .map((e) => WeekCategory.fromJson(e))
+        .toList();
     types = List.from(json['type']).map((e) => WeekType.fromJson(e)).toList();
   }
 }

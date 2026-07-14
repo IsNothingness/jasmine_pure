@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:jasmine/basic/platform.dart';
 import 'package:jasmine/configs/Authentication.dart';
 import 'package:jasmine/configs/android_display_mode.dart';
 import 'package:jasmine/configs/android_version.dart';
@@ -18,7 +17,6 @@ import 'package:jasmine/configs/pager_cover_rate.dart';
 import 'package:jasmine/configs/passed.dart';
 import 'package:jasmine/configs/proxy.dart';
 import 'package:jasmine/configs/reader_zoom_scale.dart';
-import 'package:jasmine/configs/recommend_links.dart';
 import 'package:jasmine/configs/search_title_words.dart';
 import 'package:jasmine/configs/theme.dart';
 import 'package:jasmine/configs/two_page_direction.dart';
@@ -34,10 +32,7 @@ import 'categories_sort.dart';
 import 'download_and_export_to.dart';
 import 'export_path.dart';
 import 'export_rename.dart';
-import 'disable_recommend_content.dart';
-import 'ignore_upgrade_pop.dart';
 import 'ignore_view_log.dart';
-import 'is_pro.dart';
 import 'network_api_host.dart';
 import 'network_cdn_host.dart';
 import 'reader_controller_type.dart';
@@ -71,9 +66,6 @@ Future initConfigs(BuildContext context) async {
   await initPagerCoverRate();
   await initAutoClean();
   await initTheme();
-  await reloadIsPro();
-  await initDisableRecommendContent();
-  await initRecommendLinks();
   await initExportPath();
   await initDownloadThreadCount();
   await initProxy();
@@ -96,6 +88,4 @@ Future initConfigs(BuildContext context) async {
   await initFontSizeAdjust();
   await initAppOrientation();
   await initIgnoreVewLog();
-  await initIgnoreUpgradePop();
-  if (normalPlatform) autoCheckNewVersion();
 }

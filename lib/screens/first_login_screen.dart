@@ -4,12 +4,10 @@ import 'package:flutter/material.dart';
 import '../basic/commons.dart';
 import '../configs/versions.dart';
 import 'components/content_loading.dart';
-import '../configs/is_pro.dart';
 import '../configs/login.dart';
 import '../configs/network_api_host.dart';
 import '../configs/network_cdn_host.dart';
 import 'app_screen.dart';
-import 'components/recommend_links_panel.dart';
 
 const firstLoginScreen = FirstLoginScreen();
 
@@ -73,7 +71,6 @@ class _FirstLoginScreenState extends State<FirstLoginScreen> {
         _logging = true;
       });
       await login(_username, _password, context);
-      await reloadIsPro();
       if (loginStatus != LoginStatus.loginSuccess) {
         defaultToast(context, loginMessage);
         setState(() {
@@ -134,7 +131,6 @@ class _FirstLoginScreenState extends State<FirstLoginScreen> {
             padding: EdgeInsets.zero,
           ),
         ),
-        const RecommendLinksPanel(),
       ],
     );
   }

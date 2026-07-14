@@ -6,8 +6,6 @@ import 'package:jasmine/basic/methods.dart';
 
 import '../basic/commons.dart';
 import '../configs/export_path.dart';
-import '../configs/export_rename.dart';
-import '../configs/is_pro.dart';
 import 'components/content_loading.dart';
 import 'components/right_click_pop.dart';
 
@@ -48,12 +46,6 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
     super.dispose();
   }
 
-  void _onMessageChange(event) {
-    setState(() {
-      exportMessage = event;
-    });
-  }
-
   Widget _body() {
     if (exporting) {
       return ContentLoading(label: exportMessage);
@@ -87,10 +79,7 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
         MaterialButton(
           onPressed: _exportJpegs,
           child: Text(
-            "导出成文件夹" + (!isPro ? "\n(发电后使用)" : ""),
-            style: TextStyle(
-              color: !isPro ? Colors.grey : null,
-            ),
+            "导出成文件夹",
             textAlign: TextAlign.center,
           ),
         ),
@@ -98,10 +87,7 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
         MaterialButton(
           onPressed: _exportPdf2,
           child: Text(
-            "导出成PDF" + (!isPro ? "\n(发电后使用)" : ""),
-            style: TextStyle(
-              color: !isPro ? Colors.grey : null,
-            ),
+            "导出成PDF",
             textAlign: TextAlign.center,
           ),
         ),
@@ -109,10 +95,7 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
         MaterialButton(
           onPressed: _exportEpub,
           child: Text(
-            "导出成EPUB" + (!isPro ? "\n(发电后使用)" : ""),
-            style: TextStyle(
-              color: !isPro ? Colors.grey : null,
-            ),
+            "导出成EPUB",
             textAlign: TextAlign.center,
           ),
         ),
@@ -122,10 +105,6 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
   }
 
   _exportJpegs() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     late String? path;
     try {
       path = Platform.isIOS
@@ -159,10 +138,6 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
   }
 
   _exportPdf2() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     late String? path;
     try {
       path = Platform.isIOS
@@ -198,10 +173,6 @@ class _DownloadsExportingScreen2State extends State<DownloadsExportingScreen2> {
   }
 
   _exportEpub() async {
-    if (!isPro) {
-      defaultToast(context, "请先发电鸭");
-      return;
-    }
     late String? path;
     try {
       path = Platform.isIOS

@@ -12,10 +12,8 @@ import 'package:jasmine/configs/login.dart';
 import '../basic/web_dav_sync.dart';
 import '../configs/passed.dart';
 import 'app_screen.dart';
-import 'calculator_screen.dart';
 import 'first_login_screen.dart';
 import 'network_setting_screen.dart';
-import 'unlock_browser_screen.dart';
 
 class InitScreen extends StatefulWidget {
   const InitScreen({Key? key}) : super(key: key);
@@ -62,16 +60,18 @@ class _InitScreenState extends State<InitScreen> {
       }
       await methods.init2();
       await initConfigs(context);
-      debugPrient("STATE : ${loginStatus}");
+      debugPrient("STATE : $loginStatus");
       if (!currentPassed()) {
         Future.delayed(Duration.zero, () async {
+          await firstPassed();
           await webDavSyncAuto(context);
+          if (!mounted) return;
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (BuildContext context) {
-              if (Platform.isLinux) {
-                return const CalculatorScreen();
+              if (loginStatus == LoginStatus.notSet) {
+                return firstLoginScreen;
               }
-              return const UnlockBrowserScreen();
+              return const AppScreen();
             }),
           );
         });
